@@ -1,25 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap');
+
+/* =========================================================
+   1. VARIÁVEIS DE CORES - MODO CLARO E ESCURO
+   ========================================================= */
 :root {
-  --primary: #1B4332;       
-  --secondary: #B45309;     
-  --bg-body: #F8FAFC;       
-  --bg-card: #FFFFFF;       
-  --text-main: #0F172A;    
-  --text-muted: #334155;   
-  --border-color: #CBD5E1; 
-  --header-text: #FFFFFF;   
+  --primary: #1B4332;
+  --secondary: #B45309;
+  --bg-body: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-main: #0F172A;
+  --text-muted: #334155;
+  --border-color: #CBD5E1;
+  --header-text: #FFFFFF;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.14);
 }
 
 body.dark-mode {
-  --primary: #34D399;      
-  --secondary: #FBBF24;     
-  --bg-body: #0F172A;       
-  --bg-card: #1E293B;       
-  --text-main: #F1F5F9;     
-  --text-muted: #CBD5E1;    
-  --border-color: #334155; 
-  --header-text: #0F172A;   
+  --primary: #34D399;
+  --secondary: #FBBF24;
+  --bg-body: #0F172A;
+  --bg-card: #1E293B;
+  --text-main: #F1F5F9;
+  --text-muted: #CBD5E1;
+  --border-color: #334155;
+  --header-text: #0F172A;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.45);
 }
 
+body.high-contrast {
+  --bg-body: #000000;
+  --bg-card: #000000;
+  --text-main: #FFFFFF;
+  --text-muted: #FFFF00;
+  --primary: #00FF88;
+  --secondary: #FFD700;
+  --border-color: #FFFFFF;
+  --header-text: #000000;
+}
+
+body.wide-spacing {
+  line-height: 2;
+  letter-spacing: 0.05em;
+  word-spacing: 0.12em;
+}
+
+/* =========================================================
+   2. RESET E ESTRUTURA BASE
+   ========================================================= */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -32,11 +61,16 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-body);
   color: var(--text-main);
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 .container {
@@ -53,33 +87,42 @@ body {
   gap: 1rem;
 }
 
+/* =========================================================
+   3. BARRA DE ACESSIBILIDADE
+   ========================================================= */
 .accessibility-bar {
-  background-color: var(--text-main);
-  color: var(--bg-body);
+  background-color: #0F172A;
+  color: #F8FAFC;
+  border-bottom: 1px solid #334155;
   padding: 0.5rem 0;
   font-size: 0.875rem;
 }
 
+.acc-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .acc-controls button {
-  background: transparent;
-  color: inherit;
-  border: 1px solid currentColor;
-  padding: 0.25rem 0.6rem;
-  margin-left: 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.25rem 0.65rem;
   border-radius: 4px;
   cursor: pointer;
   font-weight: 600;
-  transition: opacity 0.2s;
 }
 
 .acc-controls button:hover {
-  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--secondary);
 }
 
-.acc-controls button:focus-visible {
-  outline: 3px solid var(--secondary);
-}
-
+/* =========================================================
+   4. CABEÇALHO E NAVEGAÇÃO
+   ========================================================= */
 .main-header {
   background-color: var(--primary);
   color: var(--header-text);
@@ -87,10 +130,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-sm);
 }
 
 .logo {
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--header-text);
@@ -121,7 +165,7 @@ body {
 .btn-nav {
   background-color: var(--secondary);
   color: #FFFFFF !important;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 6px;
   text-decoration: none !important;
 }
@@ -132,22 +176,29 @@ body.dark-mode .btn-nav {
 
 .menu-toggle {
   display: none;
-  background: none;
-  border: none;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
   color: var(--header-text);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   cursor: pointer;
 }
 
+/* =========================================================
+   5. CARROSSEL
+   ========================================================= */
 .carousel-container {
   position: relative;
-  max-height: 480px;
+  height: 480px;
   overflow: hidden;
   background-color: #0F172A;
 }
 
 .carousel-slide {
   display: none;
+  width: 100%;
+  height: 100%;
   position: relative;
 }
 
@@ -157,10 +208,9 @@ body.dark-mode .btn-nav {
 
 .carousel-slide img {
   width: 100%;
-  height: 480px;
+  height: 100%;
   object-fit: cover;
-  filter: brightness(0.55);
-  display: block;
+  filter: brightness(0.48);
 }
 
 .carousel-caption {
@@ -169,12 +219,17 @@ body.dark-mode .btn-nav {
   left: 8%;
   right: 8%;
   color: #FFFFFF;
-  max-width: 650px;
+  max-width: 680px;
+  background: rgba(15, 23, 42, 0.58);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 5px solid #FBBF24;
 }
 
 .carousel-caption h1,
 .carousel-caption h2 {
-  font-size: 2.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
 }
 
@@ -185,14 +240,11 @@ body.dark-mode .btn-nav {
   background: rgba(15, 23, 42, 0.75);
   color: #FFFFFF;
   border: none;
-  padding: 0.8rem 1.1rem;
+  padding: 0.75rem 1.05rem;
   cursor: pointer;
   font-size: 1.25rem;
-  border-radius: 4px;
-}
-
-.carousel-btn:hover {
-  background: rgba(15, 23, 42, 0.95);
+  border-radius: 6px;
+  z-index: 5;
 }
 
 .carousel-btn.prev { left: 1rem; }
@@ -204,7 +256,8 @@ body.dark-mode .btn-nav {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  z-index: 5;
 }
 
 .indicator-dot {
@@ -217,37 +270,47 @@ body.dark-mode .btn-nav {
 }
 
 .indicator-dot.active {
-  background-color: var(--secondary);
-  border-color: var(--secondary);
+  background-color: #FBBF24;
+  border-color: #FBBF24;
 }
 
+/* =========================================================
+   6. SEÇÕES, ABAS, CARDS E FORMULÁRIOS
+   ========================================================= */
 .section {
   padding: 4rem 0;
 }
 
 .section-title {
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.85rem;
   margin-bottom: 1.5rem;
   color: var(--primary);
   border-left: 5px solid var(--secondary);
-  padding-left: 0.75rem;
+  padding-left: 0.85rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 760px;
+  font-size: 1.05rem;
 }
 
 .tabs-header {
   display: flex;
   gap: 0.5rem;
   border-bottom: 2px solid var(--border-color);
-  margin-bottom: 1.5rem;
   flex-wrap: wrap;
 }
 
 .tab-btn {
-  padding: 0.75rem 1.25rem;
+  padding: 0.8rem 1.4rem;
   background: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--border-color);
   border-bottom: none;
-  border-radius: 6px 6px 0 0;
+  border-radius: 8px 8px 0 0;
   cursor: pointer;
   font-weight: 600;
 }
@@ -258,31 +321,28 @@ body.dark-mode .btn-nav {
   border-color: var(--primary);
 }
 
-.tab-pane {
-  display: none;
+.tabs-content {
   background: var(--bg-card);
-  padding: 1.5rem;
+  padding: 2rem;
   border-radius: 0 8px 8px 8px;
   border: 1px solid var(--border-color);
+  border-top: 3px solid var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-pane {
+  display: none;
 }
 
 .tab-pane.active {
   display: block;
 }
 
-.tab-pane h3 {
-  color: var(--primary);
-  margin-bottom: 0.5rem;
-}
-
-.tab-pane p {
-  color: var(--text-muted);
-}
-
-.cards-grid {
+.cards-grid,
+.acc-panel-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .card {
@@ -290,28 +350,31 @@ body.dark-mode .btn-nav {
   border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 .card img {
   width: 100%;
-  height: 200px;
+  height: 210px;
   object-fit: cover;
-  display: block;
 }
 
 .card-body {
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
-.card-body h3 {
+.card-body h3,
+.acc-card h2 {
+  font-family: 'Montserrat', sans-serif;
   color: var(--primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
 }
 
 .card-body p {
@@ -323,7 +386,18 @@ body.dark-mode .btn-nav {
   padding: 2rem;
   border-radius: 10px;
   border: 1px solid var(--border-color);
-  max-width: 600px;
+  box-shadow: var(--shadow-sm);
+  max-width: 620px;
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
 }
 
 .form-group {
@@ -333,51 +407,116 @@ body.dark-mode .btn-nav {
 .form-group label {
   display: block;
   font-weight: 600;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
+  padding: 0.8rem;
+  border: 1.5px solid var(--border-color);
   border-radius: 6px;
   background: var(--bg-body);
   color: var(--text-main);
-  font-family: inherit;
   font-size: 1rem;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: 2px solid var(--secondary);
-  border-color: transparent;
 }
 
 .btn-primary {
   background-color: var(--primary);
   color: var(--header-text);
   border: none;
-  padding: 0.85rem 1.5rem;
+  padding: 0.9rem 1.75rem;
   font-size: 1rem;
   font-weight: 700;
   border-radius: 6px;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  opacity: 0.9;
-}
+.full-width { width: 100%; }
 
 .feedback-msg {
   margin-top: 1rem;
   font-weight: 600;
 }
 
+/* =========================================================
+   7. BOTÕES DA PÁGINA DE ACESSIBILIDADE
+   ========================================================= */
+.acc-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.btn-option {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-color);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-option:hover {
+  border-color: var(--secondary);
+}
+
+.btn-option.active-option {
+  background-color: var(--primary);
+  color: var(--header-text);
+  border-color: var(--primary);
+}
+
+.status-text {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.acc-info-box {
+  border-radius: 8px;
+}
+
+.acc-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.acc-checklist li {
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--text-muted);
+}
+
+.acc-checklist li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+kbd {
+  background-color: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+/* =========================================================
+   8. RODAPÉ E RESPONSIVIDADE MOBILE
+   ========================================================= */
 .main-footer {
   background-color: var(--primary);
   color: var(--header-text);
-  padding: 2rem 0;
+  padding: 2.25rem 0;
   margin-top: 3rem;
 }
 
@@ -387,32 +526,14 @@ body.dark-mode .btn-nav {
   text-decoration: none;
 }
 
-.main-footer a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 768px) {
-  .menu-toggle {
-    display: block;
-  }
-
-  .main-nav {
-    display: none;
-    width: 100%;
-  }
-
-  .main-nav.open {
-    display: block;
-  }
-
+  .menu-toggle { display: block; }
+  .main-nav { display: none; width: 100%; }
+  .main-nav.open { display: block; }
   .main-nav ul {
     flex-direction: column;
     align-items: flex-start;
     padding-top: 1rem;
-  }
-
-  .carousel-caption h1,
-  .carousel-caption h2 {
-    font-size: 1.65rem;
+    gap: 1rem;
   }
 }
